@@ -1,0 +1,891 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life - Personal Life Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #95a5a6;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logout-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+        }
+
+        .login-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .login-card p {
+            margin-bottom: 30px;
+            color: var(--gray-color);
+        }
+
+        .facebook-login-btn {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .facebook-login-btn:hover {
+            background-color: #166fe5;
+        }
+
+        .demo-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--gray-color);
+            font-style: italic;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 30px 0;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: var(--gray-color);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .card-title i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .edit-btn {
+            background-color: transparent;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .save-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* Profile Section */
+        .profile-info {
+            display: grid;
+            gap: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .info-value {
+            color: var(--gray-color);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        /* Expiry Section */
+        .expiry-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .expiry-item.critical {
+            border-left-color: var(--accent-color);
+            background-color: #ffeaea;
+        }
+
+        .expiry-item.warning {
+            border-left-color: var(--warning-color);
+            background-color: #fff8e6;
+        }
+
+        .expiry-item.safe {
+            border-left-color: var(--success-color);
+            background-color: #eaffea;
+        }
+
+        .expiry-content {
+            flex-grow: 1;
+        }
+
+        .expiry-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .expiry-date {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        .expiry-days {
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .expiry-item.critical .expiry-days {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .expiry-item.warning .expiry-days {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .expiry-item.safe .expiry-days {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        /* Checklist Section */
+        .checklist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .checklist-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .checklist-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .checklist-status.completed {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .checklist-text {
+            font-weight: 500;
+        }
+
+        .priority {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority.high {
+            background-color: #ffeaea;
+            color: var(--accent-color);
+        }
+
+        .priority.medium {
+            background-color: #fff8e6;
+            color: var(--warning-color);
+        }
+
+        .priority.low {
+            background-color: #eaffea;
+            color: var(--success-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* Hidden class for toggling */
+        .hidden {
+            display: none !important;
+        }
+
+        /* View/Edit modes */
+        .view-mode {
+            display: block;
+        }
+
+        .edit-mode {
+            display: none;
+        }
+
+        .editing .view-mode {
+            display: none;
+        }
+
+        .editing .edit-mode {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header id="header" class="hidden">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>My Life Dashboard</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">JD</div>
+                <span id="userName">John Doe</span>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="loginSection">
+        <div class="container login-container">
+            <div class="login-card">
+                <h2>Welcome to My Life Dashboard</h2>
+                <p>Sign in with Facebook to access your personal life management dashboard</p>
+                <button class="facebook-login-btn" id="facebookLoginBtn">
+                    <i class="fab fa-facebook-f"></i> Sign in with Facebook
+                </button>
+                <div class="demo-note">
+                    Note: This is a demo application. Click the button to simulate Facebook login.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="hidden">
+        <div class="container dashboard">
+            <div class="dashboard-header">
+                <h2>My Life Dashboard</h2>
+                <p>Manage your important life information, track expiries, and complete essential admin tasks</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Profile Card -->
+                <div class="card profile-card" id="profileCard">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-user-circle"></i> My Profile</h3>
+                        <button class="edit-btn" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                    
+                    <!-- View Mode -->
+                    <div class="view-mode">
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span class="info-label">Full Name:</span>
+                                <span class="info-value" id="profileName">John Doe</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">ID Number:</span>
+                                <span class="info-value" id="profileId">850101 1234 567</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Life Goal:</span>
+                                <span class="info-value" id="profileGoal">Be debt-free by age 60</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Car Insurance:</span>
+                                <span class="info-value" id="profileCarInsurance">Comprehensive - POL123456</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Car License Expiry:</span>
+                                <span class="info-value" id="profileCarExpiry">2024-08-31</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Medical Aid:</span>
+                                <span class="info-value" id="profileMedicalAid">Discovery Health - MED789012</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Passport Expiry:</span>
+                                <span class="info-value" id="profilePassport">2026-05-15</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Edit Mode -->
+                    <div class="edit-mode">
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label for="editName">Full Name</label>
+                                <input type="text" id="editName" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="editId">ID Number</label>
+                                <input type="text" id="editId" value="850101 1234 567">
+                            </div>
+                            <div class="form-group">
+                                <label for="editGoal">Life Goal / Objective</label>
+                                <textarea id="editGoal">Be debt-free by age 60</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editCarInsurance">Car Insurance Details</label>
+                                <input type="text" id="editCarInsurance" value="Comprehensive - POL123456">
+                            </div>
+                            <div class="form-group">
+                                <label for="editCarExpiry">Car License Expiry Date</label>
+                                <input type="date" id="editCarExpiry" value="2024-08-31">
+                            </div>
+                            <div class="form-group">
+                                <label for="editMedicalAid">Medical Aid Details</label>
+                                <input type="text" id="editMedicalAid" value="Discovery Health - MED789012">
+                            </div>
+                            <div class="form-group">
+                                <label for="editPassport">Passport Expiry Date</label>
+                                <input type="date" id="editPassport" value="2026-05-15">
+                            </div>
+                            <button class="save-btn" id="saveProfileBtn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expiry Card -->
+                <div class="card expiry-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-clock"></i> Expiring Soon</h3>
+                    </div>
+                    
+                    <div class="expiry-list" id="expiryList">
+                        <!-- Expiry items will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <!-- Checklist Card -->
+                <div class="card checklist-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-tasks"></i> Life Admin Checklist</h3>
+                    </div>
+                    
+                    <div class="checklist" id="checklist">
+                        <!-- Checklist items will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="hidden">
+        <div class="container">
+            <p>My Life Dashboard &copy; 2023 | Manage your important life information in one place</p>
+            <p style="margin-top: 10px; font-size: 14px;">This is a demo application for internship assessment</p>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        const appState = {
+            isLoggedIn: false,
+            currentUser: {
+                name: "John Doe",
+                avatar: "JD",
+                profile: {
+                    fullName: "John Doe",
+                    idNumber: "850101 1234 567",
+                    lifeGoal: "Be debt-free by age 60",
+                    carInsurance: "Comprehensive - POL123456",
+                    carExpiry: "2024-08-31",
+                    medicalAid: "Discovery Health - MED789012",
+                    passportExpiry: "2026-05-15"
+                }
+            },
+            expiryItems: [
+                { id: 1, title: "Car License", date: "2024-08-31", daysLeft: 45, status: "warning" },
+                { id: 2, title: "Medical Aid Renewal", date: "2024-09-15", daysLeft: 60, status: "warning" },
+                { id: 3, title: "Driver's License", date: "2025-03-10", daysLeft: 230, status: "safe" },
+                { id: 4, title: "Home Insurance", date: "2024-07-20", daysLeft: 24, status: "critical" },
+                { id: 5, title: "Passport", date: "2026-05-15", daysLeft: 690, status: "safe" }
+            ],
+            checklistItems: [
+                { id: 1, text: "Do you have a valid will?", completed: false, priority: "high" },
+                { id: 2, text: "Do you have a list of emergency contact numbers?", completed: true, priority: "medium" },
+                { id: 3, text: "Do you have a medical emergency info card?", completed: false, priority: "high" },
+                { id: 4, text: "Have you updated insurance beneficiaries?", completed: false, priority: "medium" },
+                { id: 5, text: "Do you have a power of attorney document?", completed: false, priority: "high" },
+                { id: 6, text: "Have you documented your digital assets?", completed: true, priority: "low" },
+                { id: 7, text: "Do you have a retirement investment plan?", completed: false, priority: "medium" }
+            ]
+        };
+
+        // DOM Elements
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const header = document.getElementById('header');
+        const footer = document.getElementById('footer');
+        const facebookLoginBtn = document.getElementById('facebookLoginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const profileCard = document.getElementById('profileCard');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        const expiryList = document.getElementById('expiryList');
+        const checklist = document.getElementById('checklist');
+
+        // Profile View Elements
+        const profileName = document.getElementById('profileName');
+        const profileId = document.getElementById('profileId');
+        const profileGoal = document.getElementById('profileGoal');
+        const profileCarInsurance = document.getElementById('profileCarInsurance');
+        const profileCarExpiry = document.getElementById('profileCarExpiry');
+        const profileMedicalAid = document.getElementById('profileMedicalAid');
+        const profilePassport = document.getElementById('profilePassport');
+
+        // Profile Edit Elements
+        const editName = document.getElementById('editName');
+        const editId = document.getElementById('editId');
+        const editGoal = document.getElementById('editGoal');
+        const editCarInsurance = document.getElementById('editCarInsurance');
+        const editCarExpiry = document.getElementById('editCarExpiry');
+        const editMedicalAid = document.getElementById('editMedicalAid');
+        const editPassport = document.getElementById('editPassport');
+
+        // Initialize the application
+        function initApp() {
+            // Check if user is already logged in (from localStorage)
+            const savedUser = localStorage.getItem('myLifeUser');
+            if (savedUser) {
+                login(JSON.parse(savedUser));
+            }
+            
+            renderExpiryItems();
+            renderChecklist();
+            
+            // Set up event listeners
+            facebookLoginBtn.addEventListener('click', handleFacebookLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            editProfileBtn.addEventListener('click', toggleEditProfile);
+            saveProfileBtn.addEventListener('click', saveProfile);
+        }
+
+        // Simulate Facebook Login
+        function handleFacebookLogin() {
+            // In a real app, this would redirect to Facebook OAuth
+            // For this demo, we'll simulate a successful login
+            const demoUser = {
+                name: "John Doe",
+                avatar: "JD",
+                email: "john.doe@example.com"
+            };
+            
+            login(demoUser);
+        }
+
+        // Login function
+        function login(user) {
+            appState.isLoggedIn = true;
+            appState.currentUser.name = user.name;
+            appState.currentUser.avatar = user.avatar;
+            
+            // Update UI
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+            header.classList.remove('hidden');
+            footer.classList.remove('hidden');
+            
+            userName.textContent = user.name;
+            userAvatar.textContent = user.avatar;
+            
+            // Save to localStorage
+            localStorage.setItem('myLifeUser', JSON.stringify(user));
+            
+            // Update profile view with stored data
+            updateProfileView();
+        }
+
+        // Logout function
+        function handleLogout() {
+            appState.isLoggedIn = false;
+            
+            // Update UI
+            loginSection.classList.remove('hidden');
+            dashboardSection.classList.add('hidden');
+            header.classList.add('hidden');
+            footer.classList.add('hidden');
+            
+            // Clear localStorage
+            localStorage.removeItem('myLifeUser');
+        }
+
+        // Toggle profile edit mode
+        function toggleEditProfile() {
+            profileCard.classList.toggle('editing');
+            
+            if (profileCard.classList.contains('editing')) {
+                // Populate edit form with current data
+                editName.value = appState.currentUser.profile.fullName;
+                editId.value = appState.currentUser.profile.idNumber;
+                editGoal.value = appState.currentUser.profile.lifeGoal;
+                editCarInsurance.value = appState.currentUser.profile.carInsurance;
+                editCarExpiry.value = appState.currentUser.profile.carExpiry;
+                editMedicalAid.value = appState.currentUser.profile.medicalAid;
+                editPassport.value = appState.currentUser.profile.passportExpiry;
+            }
+        }
+
+        // Save profile changes
+        function saveProfile() {
+            // Update app state
+            appState.currentUser.profile.fullName = editName.value;
+            appState.currentUser.profile.idNumber = editId.value;
+            appState.currentUser.profile.lifeGoal = editGoal.value;
+            appState.currentUser.profile.carInsurance = editCarInsurance.value;
+            appState.currentUser.profile.carExpiry = editCarExpiry.value;
+            appState.currentUser.profile.medicalAid = editMedicalAid.value;
+            appState.currentUser.profile.passportExpiry = editPassport.value;
+            
+            // Update expiry items if car expiry changed
+            const carExpiryItem = appState.expiryItems.find(item => item.title === "Car License");
+            if (carExpiryItem) {
+                carExpiryItem.date = editCarExpiry.value;
+                
+                // Calculate days left
+                const today = new Date();
+                const expiryDate = new Date(editCarExpiry.value);
+                const timeDiff = expiryDate.getTime() - today.getTime();
+                const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                carExpiryItem.daysLeft = daysLeft;
+                
+                // Update status
+                if (daysLeft <= 30) {
+                    carExpiryItem.status = "critical";
+                } else if (daysLeft <= 60) {
+                    carExpiryItem.status = "warning";
+                } else {
+                    carExpiryItem.status = "safe";
+                }
+                
+                renderExpiryItems();
+            }
+            
+            // Update view
+            updateProfileView();
+            
+            // Exit edit mode
+            toggleEditProfile();
+        }
+
+        // Update profile view with current data
+        function updateProfileView() {
+            const profile = appState.currentUser.profile;
+            
+            profileName.textContent = profile.fullName;
+            profileId.textContent = profile.idNumber;
+            profileGoal.textContent = profile.lifeGoal;
+            profileCarInsurance.textContent = profile.carInsurance;
+            profileCarExpiry.textContent = profile.carExpiry;
+            profileMedicalAid.textContent = profile.medicalAid;
+            profilePassport.textContent = profile.passportExpiry;
+        }
+
+        // Render expiry items
+        function renderExpiryItems() {
+            expiryList.innerHTML = '';
+            
+            // Sort by days left (ascending)
+            const sortedItems = [...appState.expiryItems].sort((a, b) => a.daysLeft - b.daysLeft);
+            
+            sortedItems.forEach(item => {
+                const expiryItem = document.createElement('div');
+                expiryItem.className = `expiry-item ${item.status}`;
+                
+                const daysText = item.daysLeft === 1 ? 'day' : 'days';
+                
+                expiryItem.innerHTML = `
+                    <div class="expiry-content">
+                        <div class="expiry-title">${item.title}</div>
+                        <div class="expiry-date">Expires: ${formatDate(item.date)}</div>
+                    </div>
+                    <div class="expiry-days">${item.daysLeft} ${daysText}</div>
+                `;
+                
+                expiryList.appendChild(expiryItem);
+            });
+        }
+
+        // Render checklist items
+        function renderChecklist() {
+            checklist.innerHTML = '';
+            
+            appState.checklistItems.forEach(item => {
+                const checklistItem = document.createElement('div');
+                checklistItem.className = 'checklist-item';
+                checklistItem.dataset.id = item.id;
+                
+                const statusClass = item.completed ? 'completed' : '';
+                const checkIcon = item.completed ? '<i class="fas fa-check"></i>' : '';
+                
+                checklistItem.innerHTML = `
+                    <div class="checklist-info">
+                        <div class="checklist-status ${statusClass}" data-id="${item.id}">
+                            ${checkIcon}
+                        </div>
+                        <div class="checklist-text">${item.text}</div>
+                    </div>
+                    <div class="priority ${item.priority}">${item.priority}</div>
+                `;
+                
+                checklist.appendChild(checklistItem);
+            });
+            
+            // Add event listeners to checklist status buttons
+            document.querySelectorAll('.checklist-status').forEach(btn => {
+                btn.addEventListener('click', toggleChecklistItem);
+            });
+        }
+
+        // Toggle checklist item completion
+        function toggleChecklistItem(e) {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const item = appState.checklistItems.find(item => item.id === id);
+            
+            if (item) {
+                item.completed = !item.completed;
+                renderChecklist();
+            }
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
